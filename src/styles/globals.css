@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: #030712;
+    --foreground: #e6e8ee;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset in-page anchors so headings clear the fixed navbar. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+    color: #fff;
+  }
+
+  /* Accessible, on-brand focus ring. */
+  :focus-visible {
+    outline: 2px solid rgba(139, 92, 246, 0.7);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Custom scrollbar (WebKit). */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060a16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1e2540, #141a30);
+    border-radius: 999px;
+    border: 2px solid #060a16;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #2a3358, #1c233f);
+  }
+
+  /* Honour reduced-motion: neutralize transforms/animations site-wide. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used across cards, navbar and contact panel. */
+  .glass {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 23, 41, 0.72),
+      rgba(10, 14, 28, 0.6)
+    );
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 26, 48, 0.88),
+      rgba(11, 15, 30, 0.82)
+    );
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  /* Gradient text used sparingly on key words. */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      100deg,
+      #60a5fa 0%,
+      #a78bfa 45%,
+      #22d3ee 100%
+    );
+  }
+
+  /* Subtle hairline gradient ring for premium cards. */
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      130deg,
+      rgba(96, 165, 250, 0.5),
+      rgba(167, 139, 250, 0.25) 40%,
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .ring-gradient:hover::before {
+    opacity: 1;
+  }
+
+  /* Section vertical rhythm. */
+  .section {
+    @apply scroll-mt-24 py-24 sm:py-28 lg:py-36;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-accent-purple/90;
+  }
+
+  /* Loading skeleton shimmer. */
+  .shimmer-block {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-block::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(148, 163, 184, 0.08),
+      transparent
+    );
+    animation: shimmer 1.8s infinite;
+  }
+}
+
+@layer utilities {
+  /* Radial mask that fades a layer out toward the edges. */
+  .mask-radial-faded {
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 70% at 50% 0%,
+      #000 60%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 70% at 50% 0%,
+      #000 60%,
+      transparent 100%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide cursor when the custom cursor is active (desktop only). */
+  .cursor-none-on-fine {
+    cursor: none;
+  }
+}
+
+/* Loading screen: hide page scroll while the loader is visible. */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
