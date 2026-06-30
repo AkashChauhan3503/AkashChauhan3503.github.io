@@ -44,9 +44,9 @@ export function Services() {
 
       {/* Quiet CTA line — not a glowing band */}
       <Reveal>
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-surface p-6 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-surface p-6 shadow-card sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-foreground">
+            <p className="font-display text-xl text-foreground">
               Not sure which of these you need?
             </p>
             <p className="mt-1 text-sm text-muted">

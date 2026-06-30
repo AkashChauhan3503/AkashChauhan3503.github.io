@@ -19,8 +19,8 @@ export function Experience() {
             <article className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-12">
               {/* Meta column */}
               <div className="md:border-l-2 md:border-accent md:pl-5">
-                <p className="font-mono text-xs text-muted">{item.period}</p>
-                <h3 className="mt-2 text-h3 font-semibold text-foreground">
+                <p className="font-mono text-xs text-muted tnum">{item.period}</p>
+                <h3 className="mt-2 font-display text-h3 text-foreground">
                   {item.role}
                 </h3>
                 <p className="mt-1 text-sm text-muted">{item.company}</p>

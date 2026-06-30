@@ -73,7 +73,7 @@ export function ContactForm() {
         <div className="grid h-11 w-11 place-items-center rounded-full border border-border bg-background text-accent">
           <Check className="h-5 w-5" />
         </div>
-        <h3 className="mt-4 text-base font-semibold text-foreground">
+        <h3 className="mt-4 font-display text-2xl text-foreground">
           {f.successTitle}
         </h3>
         <p className="mt-2 max-w-sm text-sm text-muted">{f.successBody}</p>

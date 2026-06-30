@@ -30,7 +30,7 @@ export function ProjectVisual({
 
       <div className="absolute inset-0 flex flex-col justify-between p-5">
         <div className="flex items-start justify-between">
-          <div className="grid h-12 w-12 place-items-center rounded-lg border border-border-strong bg-background text-lg font-semibold text-foreground">
+          <div className="grid h-12 w-12 place-items-center rounded-lg border border-border-strong bg-background font-display text-xl text-foreground">
             {monogram}
           </div>
           <span className="font-mono text-[11px] uppercase tracking-wider text-muted">

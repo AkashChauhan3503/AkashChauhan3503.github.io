@@ -60,9 +60,9 @@ function StatCell({ stat }: { stat: Stat }) {
 
   return (
     <Reveal className="bg-background p-6 sm:p-8">
-      <p className="text-5xl font-semibold tracking-tight text-foreground">
+      <p className="font-display text-6xl text-foreground tnum">
         <span ref={ref}>{value}</span>
-        <span className="text-accent">{suffix}</span>
+        <span className="italic text-accent">{suffix}</span>
       </p>
       <p className="mt-3 text-sm font-medium text-foreground">{stat.label}</p>
       <p className="mt-1 text-sm text-muted">{stat.description}</p>

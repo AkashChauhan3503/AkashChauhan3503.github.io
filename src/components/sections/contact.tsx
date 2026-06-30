@@ -68,7 +68,7 @@ export function Contact() {
 
         {/* Form */}
         <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <div className="rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-8">
             <ContactForm />
           </div>
         </Reveal>

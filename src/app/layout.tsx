@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
 import { siteConfig } from "@/constants/site";
@@ -8,12 +8,23 @@ import { ThemeProvider, themeInitScript } from "@/components/theme/theme-provide
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
-const inter = Inter({
+// Body grotesque — clean, modern, not Inter.
+const geist = Geist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-sans",
 });
 
+// Display serif — the signature voice of the site.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
+// Monospace — labels, indices, metadata.
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
@@ -95,8 +106,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   // Light/dark are switched at runtime; this is the first-paint default.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c10" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf9f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#100f0e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -111,7 +122,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${mono.variable}`}
+      className={`${geist.variable} ${instrumentSerif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

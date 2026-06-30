@@ -19,7 +19,7 @@ export function Process() {
           return (
             <RevealItem key={step.number}>
               <div className="flex gap-5 border-t border-border py-6">
-                <span className="font-mono text-sm text-accent">
+                <span className="font-display text-3xl leading-none text-accent tnum">
                   {step.number}
                 </span>
                 <div>

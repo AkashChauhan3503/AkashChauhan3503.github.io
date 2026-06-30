@@ -44,12 +44,14 @@ export function Navbar() {
         {/* Wordmark */}
         <a
           href="#top"
-          className="flex items-baseline gap-2 text-sm font-semibold tracking-tight text-foreground"
+          className="flex items-baseline gap-2.5 text-foreground"
           aria-label={`${siteConfig.name} — home`}
         >
-          <span>{siteConfig.name}</span>
-          <span className="hidden font-mono text-xs font-normal text-muted sm:inline">
-            / {siteConfig.role}
+          <span className="font-display text-xl leading-none">
+            {siteConfig.name}
+          </span>
+          <span className="hidden font-mono text-[11px] text-muted sm:inline">
+            {siteConfig.role}
           </span>
         </a>
 

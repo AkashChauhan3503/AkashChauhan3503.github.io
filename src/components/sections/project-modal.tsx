@@ -56,7 +56,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduce ? 0 : 24 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl outline-none sm:rounded-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-lift outline-none sm:rounded-2xl"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-border p-5 sm:p-6">
@@ -66,7 +66,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {project.category}
                   </span>
                 </div>
-                <h3 className="mt-1.5 text-h3 font-semibold text-foreground">
+                <h3 className="mt-1.5 font-display text-h3 text-foreground">
                   {project.title}
                 </h3>
               </div>

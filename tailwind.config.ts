@@ -40,7 +40,8 @@ const config: Config = {
         ring: hsl("--ring"),
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
         mono: [
           "var(--font-mono)",
           "ui-monospace",
@@ -49,10 +50,12 @@ const config: Config = {
         ],
       },
       fontSize: {
-        // Restrained, human scale — no oversized hero text.
-        "h1": ["clamp(2.25rem, 4.5vw, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.025em" }],
-        "h2": ["clamp(1.75rem, 3vw, 2.5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
-        "h3": ["1.375rem", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
+        // Display sizes are tuned for the Instrument Serif headline voice —
+        // large and confident with tight tracking and snug leading.
+        "display": ["clamp(2.75rem, 7vw, 6rem)", { lineHeight: "0.98", letterSpacing: "-0.02em" }],
+        "h1": ["clamp(2.5rem, 5.5vw, 4.25rem)", { lineHeight: "1.0", letterSpacing: "-0.02em" }],
+        "h2": ["clamp(2rem, 3.6vw, 3rem)", { lineHeight: "1.04", letterSpacing: "-0.015em" }],
+        "h3": ["1.5rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
       },
       maxWidth: {
         prose: "68ch",

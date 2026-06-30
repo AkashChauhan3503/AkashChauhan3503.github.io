@@ -49,7 +49,7 @@ export function About() {
         {/* Facts panel */}
         <div className="lg:pt-2">
           <Reveal delay={0.1}>
-            <div className="sticky top-24 rounded-2xl border border-border bg-surface">
+            <div className="sticky top-24 rounded-2xl border border-border bg-surface shadow-card">
               <dl className="divide-y divide-border text-sm">
                 <Fact label="Location" value={siteConfig.location} />
                 <Fact label="Experience" value="3+ years" />

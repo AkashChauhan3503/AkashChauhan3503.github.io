@@ -24,8 +24,8 @@ function applyTheme(theme: Theme) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    // Match the CSS --background for each theme.
-    meta.setAttribute("content", theme === "dark" ? "#0c0c10" : "#ffffff");
+    // Match the CSS --background for each theme (warm paper / true black).
+    meta.setAttribute("content", theme === "dark" ? "#100f0e" : "#fbf9f4");
   }
 }
 

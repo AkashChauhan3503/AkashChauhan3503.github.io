@@ -12,8 +12,8 @@ interface SectionHeadingProps {
 }
 
 /**
- * Editorial section header: a monospace "01 / Label" line, a left-aligned
- * heading, and an optional lede. Left-aligned by design (no centered stacks).
+ * Editorial section header: a monospace "(02) — Label" kicker, a serif
+ * display heading, and an optional lede. Left-aligned by design.
  */
 export function SectionHeading({
   index,
@@ -25,20 +25,20 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-3xl", className)}>
       <Reveal>
-        <div className="label flex items-center gap-2">
-          {index && <span className="text-accent">{index}</span>}
-          {index && <span className="text-border-strong">/</span>}
-          <span className="uppercase tracking-wider">{eyebrow}</span>
+        <div className="flex items-center gap-3 label">
+          {index && <span className="text-accent tnum">({index})</span>}
+          <span>{eyebrow}</span>
+          <span aria-hidden className="h-px w-10 bg-border-strong" />
         </div>
       </Reveal>
-      <Reveal delay={0.05}>
-        <h2 className="mt-4 text-balance text-h2 font-semibold text-foreground">
+      <Reveal delay={0.06}>
+        <h2 className="mt-5 text-balance font-display text-h2 text-foreground">
           {heading}
         </h2>
       </Reveal>
       {lede && (
-        <Reveal delay={0.1}>
-          <p className="mt-4 max-w-prose text-pretty text-[15px] leading-relaxed text-muted">
+        <Reveal delay={0.12}>
+          <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-muted sm:text-base">
             {lede}
           </p>
         </Reveal>

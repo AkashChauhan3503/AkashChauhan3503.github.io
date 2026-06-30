@@ -15,7 +15,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           {/* Identity */}
           <div className="max-w-sm">
-            <p className="text-sm font-semibold text-foreground">
+            <p className="font-display text-2xl text-foreground">
               {siteConfig.name}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted">
