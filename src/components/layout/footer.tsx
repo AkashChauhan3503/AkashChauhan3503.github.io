@@ -1,94 +1,78 @@
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/constants/site";
 import { navItems } from "@/constants/nav";
 
-const initials = siteConfig.name
-  .split(" ")
-  .map((w) => w[0])
-  .join("");
+const socials = [
+  { label: "Email", href: `mailto:${siteConfig.email}` },
+  { label: "GitHub", href: siteConfig.social.github, external: true },
+  { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
+];
 
 export function Footer() {
-  const year = 2026; // Static export — keep build deterministic.
-
   return (
-    <footer className="relative border-t border-white/[0.06] py-14">
-      <div className="container">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          {/* Brand + tagline */}
+    <footer className="border-t border-border">
+      <div className="container py-14">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          {/* Identity */}
           <div className="max-w-sm">
-            <a href="#top" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-[linear-gradient(130deg,#3b82f6,#8b5cf6)] text-xs font-bold text-white">
-                {initials}
-              </span>
-              <span className="text-base font-semibold text-foreground">
-                {siteConfig.name}
-              </span>
-            </a>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {siteConfig.role} building scalable, secure, and maintainable
-              software. Based in {siteConfig.location}, working with clients
+            <p className="text-sm font-semibold text-foreground">
+              {siteConfig.name}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {siteConfig.role} building reliable, secure, and maintainable
+              software. Based in {siteConfig.location} — working with teams
               worldwide.
             </p>
           </div>
 
           {/* Nav */}
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm text-muted transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav aria-label="Footer">
+            <p className="label mb-3 uppercase tracking-wider">Navigate</p>
+            <ul className="space-y-2">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="text-sm text-muted transition-colors hover:text-foreground"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          {/* Socials */}
-          <div className="flex flex-col gap-4">
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted">
-              Connect
-            </span>
-            <div className="flex items-center gap-3">
-              <a
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="grid h-10 w-10 place-items-center rounded-xl glass text-muted transition-all hover:-translate-y-0.5 hover:text-foreground"
-              >
-                <Github className="h-4.5 w-4.5" />
-              </a>
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="grid h-10 w-10 place-items-center rounded-xl glass text-muted transition-all hover:-translate-y-0.5 hover:text-foreground"
-              >
-                <Linkedin className="h-4.5 w-4.5" />
-              </a>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                aria-label="Email"
-                className="grid h-10 w-10 place-items-center rounded-xl glass text-muted transition-all hover:-translate-y-0.5 hover:text-foreground"
-              >
-                <Mail className="h-4.5 w-4.5" />
-              </a>
-            </div>
+          {/* Connect */}
+          <div>
+            <p className="label mb-3 uppercase tracking-wider">Connect</p>
+            <ul className="space-y-2">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    {...(s.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="group inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
+                  >
+                    {s.label}
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row">
-          <p className="text-xs text-muted">
-            © {year} {siteConfig.name}. All rights reserved.
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 sm:flex-row sm:items-center">
+          <p className="font-mono text-xs text-muted">
+            © 2026 {siteConfig.name}
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
+            className="font-mono text-xs text-muted transition-colors hover:text-foreground"
           >
-            Back to top
-            <ArrowUp className="h-3.5 w-3.5" />
+            Back to top ↑
           </a>
         </div>
       </div>

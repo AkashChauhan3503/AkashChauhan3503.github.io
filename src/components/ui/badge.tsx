@@ -5,20 +5,15 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   tone?: "default" | "accent";
 }
 
-/** Small pill used for tech tags and category labels. */
-export function Badge({
-  className,
-  tone = "default",
-  ...props
-}: BadgeProps) {
+/** Small monospace tag used for tech labels and metadata. */
+export function Badge({ className, tone = "default", ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-        tone === "default" &&
-          "border-white/10 bg-white/[0.04] text-muted hover:text-foreground hover:border-white/20",
+        "inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-xs",
+        tone === "default" && "border-border bg-surface-2 text-muted",
         tone === "accent" &&
-          "border-accent-purple/30 bg-accent-purple/10 text-accent-purple",
+          "border-transparent bg-accent-soft text-accent",
         className
       )}
       {...props}

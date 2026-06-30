@@ -1,20 +1,21 @@
 # Akash Chauhan — Portfolio
 
-A premium, conversion-focused portfolio for **Akash Chauhan**, Software Engineer.
-Built as a fast, fully static site that highlights services, case studies, and
-live GitHub activity — designed to turn visitors into clients.
+A conversion-focused portfolio for **Akash Chauhan**, Software Engineer.
+Built as a fast, fully static site that highlights services and case studies —
+designed to turn visitors into clients.
 
-> Dark, elegant, and animated. Engineered for performance, accessibility, and SEO.
+> Editorial, restrained, and human. Light & dark themes. Engineered for performance, accessibility, and SEO.
 
 ---
 
 ## ✨ Highlights
 
 - **Next.js 15** (App Router) with **TypeScript** and **static export** — deploys anywhere, no server required.
-- **Tailwind CSS** design system, dark-only, with a glassmorphism aesthetic.
-- **Framer Motion** micro-interactions: scroll reveals, custom cursor, mouse glow, scroll progress, magnetic buttons, page loader.
-- **Live GitHub integration** — repositories, language breakdown, stars, and contribution graph fetched client-side.
-- **Accessible & SEO-ready** — semantic HTML, reduced-motion support, Open Graph, Twitter cards, JSON-LD, sitemap, robots, and a generated social image.
+- **Editorial design system** (Linear/Vercel-inspired): near-monochrome palette, a single restrained accent, hairline borders, strong type hierarchy — no gradients, glow, or glassmorphism.
+- **Light & dark themes** with a persisted, system-aware toggle and no flash of the wrong theme on load.
+- **Tailwind CSS** with semantic CSS-variable design tokens; **Inter** for text and **JetBrains Mono** for labels/metadata.
+- **Subtle, purposeful motion** (Framer Motion): quiet scroll reveals only — reduced-motion aware.
+- **Accessible & SEO-ready** — semantic HTML, Open Graph, Twitter cards, JSON-LD, sitemap, robots, and a generated social image.
 - **Content-driven** — every editable string lives in `src/content/` and `src/constants/`, not in components.
 
 ## 🧱 Tech stack
@@ -23,11 +24,12 @@ live GitHub activity — designed to turn visitors into clients.
 | ----------- | -------------------------------------------------- |
 | Framework   | Next.js 15 (App Router, `output: "export"`)        |
 | Language    | TypeScript                                         |
-| Styling     | Tailwind CSS + custom design tokens                |
-| Animation   | Framer Motion                                      |
+| Styling     | Tailwind CSS + CSS-variable design tokens          |
+| Theming     | Light/dark via class + persisted toggle            |
+| Animation   | Framer Motion (subtle scroll reveals)              |
 | Forms       | React Hook Form + Zod                              |
 | Icons       | Lucide React                                       |
-| Data        | GitHub REST API (client-side)                      |
+| Fonts       | Inter (text) + JetBrains Mono (labels)             |
 | Hosting     | GitHub Pages (via GitHub Actions)                  |
 
 ## 🚀 Getting started
@@ -52,14 +54,14 @@ npm run build   # outputs a static site to ./out
 src/
 ├── app/                  # App Router: layout, page, robots, sitemap, manifest
 ├── components/
-│   ├── effects/          # Cursor, mouse glow, scroll progress, loader, background
+│   ├── theme/            # ThemeProvider + light/dark toggle
 │   ├── layout/           # Navbar, footer
 │   ├── sections/         # Hero, About, Skills, Experience, Projects, Services, …
-│   └── ui/               # Reusable primitives (button, badge, reveal, cards, …)
+│   └── ui/               # Reusable primitives (button, badge, reveal, section, …)
 ├── constants/            # Site config + navigation
 ├── content/              # All editable copy, grouped by section
-├── hooks/                # Custom hooks (active section, count-up, GitHub, …)
-├── lib/                  # Utilities, GitHub client, SEO/JSON-LD, contact schema
+├── hooks/                # Custom hooks (active section, count-up)
+├── lib/                  # Utilities, SEO/JSON-LD, contact schema
 ├── styles/               # Global CSS + design tokens
 └── types/                # Shared TypeScript types
 public/                   # Favicons, OG image, manifest assets, .nojekyll
@@ -82,7 +84,7 @@ The hero currently shows a styled monogram placeholder. To use a real photo:
 
 ### Add project screenshots (optional)
 
-Project cards use branded gradient placeholders. To use real screenshots, add images under `public/projects/<slug>.png` and update [`src/components/sections/project-visual.tsx`](src/components/sections/project-visual.tsx) to render them.
+Project covers use clean, themed monogram placeholders. To use real screenshots, add images under `public/projects/<slug>.png` and update [`src/components/sections/project-visual.tsx`](src/components/sections/project-visual.tsx) to render them.
 
 ### Add a “Download Resume” button (optional)
 

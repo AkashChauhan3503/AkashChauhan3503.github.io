@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+/** HSL token helper so `bg-background/60` opacity modifiers keep working. */
+const hsl = (v: string) => `hsl(var(${v}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: "class",
   content: [
@@ -11,73 +14,71 @@ const config: Config = {
     container: {
       center: true,
       padding: {
-        DEFAULT: "1.5rem",
+        DEFAULT: "1.25rem",
+        sm: "1.5rem",
         lg: "2rem",
       },
       screens: {
-        "2xl": "1200px",
+        "2xl": "1120px",
       },
     },
     extend: {
       colors: {
-        // Base palette. #030712 background per the brief.
-        background: "#030712",
-        foreground: "#e6e8ee",
-        border: "rgba(148, 163, 184, 0.12)",
-        card: "rgba(15, 19, 33, 0.6)",
-        muted: "#8b93a7",
+        background: hsl("--background"),
+        surface: hsl("--surface"),
+        "surface-2": hsl("--surface-2"),
+        foreground: hsl("--foreground"),
+        muted: hsl("--muted"),
+        "muted-2": hsl("--muted-2"),
+        border: hsl("--border"),
+        "border-strong": hsl("--border-strong"),
         accent: {
-          blue: "#3b82f6",
-          purple: "#8b5cf6",
-          cyan: "#22d3ee",
+          DEFAULT: hsl("--accent"),
+          foreground: hsl("--accent-foreground"),
+          soft: hsl("--accent-soft"),
         },
+        ring: hsl("--ring"),
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
       },
       fontSize: {
-        // Fluid display sizes used in the hero / section headings.
-        "display-sm": ["clamp(2rem, 5vw, 3rem)", { lineHeight: "1.05", letterSpacing: "-0.02em" }],
-        "display": ["clamp(2.75rem, 7vw, 5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
-        "display-lg": ["clamp(3.25rem, 9vw, 6.5rem)", { lineHeight: "0.98", letterSpacing: "-0.035em" }],
+        // Restrained, human scale — no oversized hero text.
+        "h1": ["clamp(2.25rem, 4.5vw, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.025em" }],
+        "h2": ["clamp(1.75rem, 3vw, 2.5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
+        "h3": ["1.375rem", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
+      },
+      maxWidth: {
+        prose: "68ch",
       },
       borderRadius: {
-        "2xl": "1.25rem",
-        "3xl": "1.75rem",
-      },
-      boxShadow: {
-        soft: "0 1px 2px rgba(0,0,0,0.3), 0 8px 30px rgba(0,0,0,0.25)",
-        glow: "0 0 0 1px rgba(139,92,246,0.18), 0 16px 50px -12px rgba(59,130,246,0.35)",
-      },
-      backgroundImage: {
-        "grid-faint":
-          "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
+        lg: "0.625rem",
+        xl: "0.875rem",
+        "2xl": "1.125rem",
       },
       keyframes: {
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
-        shimmer: {
-          "100%": { transform: "translateX(100%)" },
-        },
-        "spin-slow": {
-          to: { transform: "rotate(360deg)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
         },
       },
       animation: {
-        "fade-in": "fade-in 0.6s ease forwards",
-        shimmer: "shimmer 1.8s infinite",
-        "spin-slow": "spin-slow 18s linear infinite",
-        float: "float 6s ease-in-out infinite",
+        "fade-up": "fade-up 0.5s cubic-bezier(0.22,1,0.36,1) forwards",
+        marquee: "marquee 32s linear infinite",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };
 
 export default config;

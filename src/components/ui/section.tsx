@@ -3,21 +3,26 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   id: string;
-  /** Constrain inner content width. */
   containerClassName?: string;
+  /** Draw a hairline divider across the top of the section. */
+  divider?: boolean;
 }
 
-/** Standard section shell: padding rhythm + centered container. */
+/** Standard section shell: vertical rhythm + centered container. */
 export function Section({
   id,
   className,
   containerClassName,
+  divider = false,
   children,
   ...props
 }: SectionProps) {
   return (
-    <section id={id} className={cn("section relative", className)} {...props}>
-      <div className={cn("container", containerClassName)}>{children}</div>
+    <section id={id} className={cn("section", className)} {...props}>
+      <div className={cn("container", containerClassName)}>
+        {divider && <hr className="mb-14 border-border md:mb-20" />}
+        {children}
+      </div>
     </section>
   );
 }

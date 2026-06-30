@@ -2,62 +2,105 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Editorial design system — near-monochrome with a single restrained accent.
+ * All color is expressed as CSS variables (HSL channels) and themed via the
+ * `.dark` / `.light` class on <html>. Components consume the semantic tokens
+ * below through Tailwind (see tailwind.config.ts), never raw colors.
+ */
+
 @layer base {
-  :root {
+  :root,
+  .light {
+    color-scheme: light;
+
+    --background: 0 0% 100%;
+    --surface: 0 0% 99%;
+    --surface-2: 240 20% 98%;
+    --foreground: 240 10% 8%;
+    --muted: 240 5% 42%;
+    --muted-2: 240 5% 56%;
+    --border: 240 10% 90%;
+    --border-strong: 240 8% 82%;
+
+    /* Single accent — a confident indigo, used sparingly. */
+    --accent: 243 75% 56%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 243 90% 96%;
+
+    --ring: 243 75% 58%;
+
+    --selection-bg: 243 75% 90%;
+    --selection-fg: 240 10% 8%;
+  }
+
+  .dark {
     color-scheme: dark;
-    --background: #030712;
-    --foreground: #e6e8ee;
+
+    --background: 240 14% 5%;
+    --surface: 240 12% 7%;
+    --surface-2: 240 10% 10%;
+    --foreground: 240 12% 95%;
+    --muted: 240 6% 64%;
+    --muted-2: 240 5% 48%;
+    --border: 240 8% 16%;
+    --border-strong: 240 7% 24%;
+
+    --accent: 243 90% 72%;
+    --accent-foreground: 240 14% 6%;
+    --accent-soft: 243 40% 16%;
+
+    --ring: 243 90% 72%;
+
+    --selection-bg: 243 60% 30%;
+    --selection-fg: 0 0% 100%;
   }
 
   * {
-    @apply border-border;
+    border-color: hsl(var(--border));
   }
 
   html {
     scroll-behavior: smooth;
-    /* Offset in-page anchors so headings clear the fixed navbar. */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    text-rendering: optimizeLegibility;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: rgba(139, 92, 246, 0.35);
-    color: #fff;
+    background: hsl(var(--selection-bg));
+    color: hsl(var(--selection-fg));
   }
 
-  /* Accessible, on-brand focus ring. */
   :focus-visible {
-    outline: 2px solid rgba(139, 92, 246, 0.7);
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 
-  /* Custom scrollbar (WebKit). */
+  /* Restrained scrollbar that respects the theme. */
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #060a16;
+    width: 12px;
+    height: 12px;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #1e2540, #141a30);
+    background: hsl(var(--border-strong));
     border-radius: 999px;
-    border: 2px solid #060a16;
+    border: 3px solid hsl(var(--background));
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #2a3358, #1c233f);
+    background: hsl(var(--muted-2));
   }
 
-  /* Honour reduced-motion: neutralize transforms/animations site-wide. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -71,124 +114,67 @@
 }
 
 @layer components {
-  /* Glassmorphism surface used across cards, navbar and contact panel. */
-  .glass {
-    background: linear-gradient(
-      180deg,
-      rgba(18, 23, 41, 0.72),
-      rgba(10, 14, 28, 0.6)
-    );
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    border: 1px solid rgba(148, 163, 184, 0.12);
-  }
-
-  .glass-strong {
-    background: linear-gradient(
-      180deg,
-      rgba(20, 26, 48, 0.88),
-      rgba(11, 15, 30, 0.82)
-    );
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-  }
-
-  /* Gradient text used sparingly on key words. */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      100deg,
-      #60a5fa 0%,
-      #a78bfa 45%,
-      #22d3ee 100%
-    );
-  }
-
-  /* Subtle hairline gradient ring for premium cards. */
-  .ring-gradient {
-    position: relative;
-  }
-  .ring-gradient::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      130deg,
-      rgba(96, 165, 250, 0.5),
-      rgba(167, 139, 250, 0.25) 40%,
-      transparent 70%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-  .ring-gradient:hover::before {
-    opacity: 1;
+  /* Eyebrow / section index label — monospace for an engineered feel. */
+  .label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: hsl(var(--muted));
   }
 
   /* Section vertical rhythm. */
   .section {
-    @apply scroll-mt-24 py-24 sm:py-28 lg:py-36;
+    scroll-margin-top: 5.5rem;
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-accent-purple/90;
+  /* A plain, themed surface card — flat, hairline border, no glass/glow. */
+  .surface {
+    background-color: hsl(var(--surface));
+    border: 1px solid hsl(var(--border));
   }
 
-  /* Loading skeleton shimmer. */
-  .shimmer-block {
-    position: relative;
-    overflow: hidden;
+  /* Link with an underline that reveals on hover (editorial). */
+  .link-underline {
+    background-image: linear-gradient(hsl(var(--foreground)), hsl(var(--foreground)));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
   }
-  .shimmer-block::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(148, 163, 184, 0.08),
-      transparent
-    );
-    animation: shimmer 1.8s infinite;
+  .link-underline:hover {
+    background-size: 100% 1px;
   }
 }
 
 @layer utilities {
-  /* Radial mask that fades a layer out toward the edges. */
-  .mask-radial-faded {
-    -webkit-mask-image: radial-gradient(
-      ellipse 70% 70% at 50% 0%,
-      #000 60%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 70% 70% at 50% 0%,
-      #000 60%,
-      transparent 100%
-    );
-  }
-
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
 
-  /* Hide cursor when the custom cursor is active (desktop only). */
-  .cursor-none-on-fine {
-    cursor: none;
+  /* Faint dotted/grid backdrop, themed and edge-faded. */
+  .bg-dots {
+    background-image: radial-gradient(
+      hsl(var(--border-strong)) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
   }
 }
 
-/* Loading screen: hide page scroll while the loader is visible. */
-html.is-loading,
-html.is-loading body {
-  overflow: hidden;
+/* Prevent transition flashes when the theme class is swapped. */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease, fill 0.3s ease !important;
 }

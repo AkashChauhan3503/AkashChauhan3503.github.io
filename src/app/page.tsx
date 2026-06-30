@@ -6,7 +6,6 @@ import { Projects } from "@/components/sections/projects";
 import { Services } from "@/components/sections/services";
 import { Process } from "@/components/sections/process";
 import { Why } from "@/components/sections/why";
-import { GitHub } from "@/components/sections/github";
 import { Contact } from "@/components/sections/contact";
 
 export default function HomePage() {
@@ -20,7 +19,6 @@ export default function HomePage() {
       <Services />
       <Process />
       <Why />
-      <GitHub />
       <Contact />
     </>
   );

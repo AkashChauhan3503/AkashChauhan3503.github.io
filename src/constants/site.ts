@@ -34,7 +34,8 @@ export const siteConfig = {
   formspreeEndpoint: "",
 
   ogImage: "/og.png",
-  themeColor: "#030712",
+  // Light-first brand; matches --background in light mode.
+  themeColor: "#ffffff",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

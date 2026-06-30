@@ -3,22 +3,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-300 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors duration-200 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
+        // High-contrast solid — the single strongest action on screen.
         primary:
-          "bg-foreground text-[#05070f] shadow-soft hover:shadow-glow hover:-translate-y-0.5",
+          "bg-foreground text-background hover:bg-foreground/90",
+        // Bordered, quiet.
+        secondary:
+          "border border-border-strong bg-transparent text-foreground hover:bg-surface-2",
+        // The one place the accent appears as a fill.
         accent:
-          "text-white shadow-glow hover:-translate-y-0.5 bg-[linear-gradient(110deg,#3b82f6,#8b5cf6_55%,#22d3ee)] bg-[length:180%_100%] hover:bg-[position:100%_0]",
-        outline:
-          "glass text-foreground hover:border-accent-purple/40 hover:-translate-y-0.5",
-        ghost: "text-muted hover:text-foreground hover:bg-white/5",
+          "bg-accent text-accent-foreground hover:bg-accent/90",
+        ghost: "text-muted hover:bg-surface-2 hover:text-foreground",
       },
       size: {
-        sm: "h-9 px-4",
-        md: "h-11 px-5",
-        lg: "h-12 px-7 text-[0.95rem]",
+        sm: "h-8 px-3",
+        md: "h-10 px-4",
+        lg: "h-11 px-5",
       },
     },
     defaultVariants: {
@@ -30,20 +33,16 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
+    VariantProps<typeof buttonVariants> {}
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, ...props }, ref) => {
-    return (
-      <button
-        ref={ref}
-        className={cn(buttonVariants({ variant, size }), className)}
-        {...props}
-      />
-    );
-  }
+  ({ className, variant, size, ...props }, ref) => (
+    <button
+      ref={ref}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
 );
 Button.displayName = "Button";
 
