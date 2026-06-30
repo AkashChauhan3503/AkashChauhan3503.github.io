@@ -7,7 +7,7 @@ export function Process() {
   return (
     <Section id="process" divider>
       <SectionHeading
-        index="06"
+        index="03"
         eyebrow="How I work"
         heading={processContent.heading}
         lede={processContent.subheading}

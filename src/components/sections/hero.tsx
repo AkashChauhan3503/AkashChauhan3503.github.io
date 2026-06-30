@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { heroContent } from "@/content/hero";
 import { siteConfig } from "@/constants/site";
 import { LinkButton } from "@/components/ui/link-button";
+import { Magnetic } from "@/components/ui/magnetic";
+import { AuroraBackground } from "@/components/ui/aurora-background";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -23,21 +25,17 @@ export function Hero() {
     },
   };
   const rise = {
-    hidden: { opacity: 0, y: reduce ? 0 : 18 },
+    hidden: { opacity: 0, y: reduce ? 0 : 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
   };
 
   return (
-    <section id="hero" className="grain relative overflow-hidden">
-      {/* Atmosphere: dotted field fading from the top, framed by hairlines. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-dots opacity-[0.55] [mask-image:radial-gradient(120%_80%_at_70%_0%,#000_10%,transparent_70%)]"
-      />
+    <section id="hero" className="relative overflow-hidden">
+      <AuroraBackground />
 
       <div className="container relative z-10 pb-20 pt-32 md:pt-44 lg:pb-28">
         <motion.div variants={container} initial="hidden" animate="visible">
-          {/* Kicker row */}
+          {/* Kicker */}
           <motion.div
             variants={rise}
             className="flex items-center gap-3 border-b border-border pb-5"
@@ -54,8 +52,8 @@ export function Hero() {
             </span>
           </motion.div>
 
-          {/* Oversized serif headline */}
-          <h1 className="mt-10 max-w-[14ch] font-display text-display text-balance text-foreground">
+          {/* Headline — Space Grotesk, line-by-line reveal */}
+          <h1 className="mt-10 max-w-[16ch] text-balance font-display text-display text-foreground">
             <motion.span variants={rise} className="block">
               I build software
             </motion.span>
@@ -63,11 +61,21 @@ export function Hero() {
               that businesses
             </motion.span>
             <motion.span variants={rise} className="block">
-              <span className="italic text-accent">depend</span> on.
+              <span className="relative inline-block text-accent">
+                depend
+                <motion.span
+                  aria-hidden
+                  className="absolute -bottom-1 left-0 h-[3px] w-full origin-left rounded-full bg-accent"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.7, ease, delay: reduce ? 0 : 0.9 }}
+                />
+              </span>{" "}
+              on.
             </motion.span>
           </h1>
 
-          {/* Lede + actions in an asymmetric two-column footer */}
+          {/* Lede + actions */}
           <div className="mt-12 grid gap-8 border-t border-border pt-8 md:grid-cols-[1.2fr_1fr] md:gap-16">
             <motion.p
               variants={rise}
@@ -78,20 +86,21 @@ export function Hero() {
 
             <motion.div variants={rise} className="flex flex-col gap-6 md:items-end">
               <div className="flex flex-wrap gap-3">
-                <LinkButton href={heroContent.primaryCta.href} variant="primary" size="lg">
-                  {heroContent.primaryCta.label}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </LinkButton>
+                <Magnetic>
+                  <LinkButton href={heroContent.primaryCta.href} variant="primary" size="lg">
+                    {heroContent.primaryCta.label}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </LinkButton>
+                </Magnetic>
                 <LinkButton href={heroContent.secondaryCta.href} variant="secondary" size="lg">
                   {heroContent.secondaryCta.label}
                 </LinkButton>
               </div>
 
-              {/* Proof figures — serif numerals, tabular */}
               <dl className="flex gap-8">
                 {heroContent.highlights.map((h) => (
                   <div key={h.label} className="text-right">
-                    <dt className="font-display text-3xl text-foreground tnum">
+                    <dt className="font-display text-3xl font-semibold text-foreground tnum">
                       {h.value}
                     </dt>
                     <dd className="mt-1 max-w-[12ch] text-xs leading-snug text-muted">
@@ -103,13 +112,13 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Signature line + identity link */}
+          {/* Byline + identity */}
           <motion.div
             variants={rise}
             className="mt-10 flex flex-wrap items-center justify-between gap-4"
           >
-            <p className="font-display text-lg italic text-muted">
-              — {siteConfig.name}, {siteConfig.role}
+            <p className="font-mono text-sm text-muted">
+              {siteConfig.name} · {siteConfig.role}
             </p>
             <a
               href={siteConfig.social.linkedin}
@@ -117,7 +126,7 @@ export function Hero() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
             >
-              <span className="grid h-8 w-8 place-items-center rounded-full border border-border-strong font-mono text-xs text-foreground">
+              <span className="grid h-8 w-8 place-items-center rounded-full border border-border-strong font-display text-xs font-semibold text-foreground transition-colors group-hover:border-accent group-hover:text-accent">
                 {initials}
               </span>
               Connect on LinkedIn
@@ -127,7 +136,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Tech marquee */}
       <TechMarquee />
     </section>
   );
@@ -137,8 +145,6 @@ function TechMarquee() {
   const reduce = useReducedMotion();
   const items = heroContent.stack;
 
-  // One readable list; under motion we add a second, aria-hidden copy so the
-  // loop is seamless without screen readers announcing it twice.
   const Row = ({ hidden = false }: { hidden?: boolean }) => (
     <ul
       aria-hidden={hidden || undefined}

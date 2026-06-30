@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { aboutContent, education, certifications } from "@/content/about";
 import { siteConfig } from "@/constants/site";
 import { Section } from "@/components/ui/section";
@@ -11,7 +12,7 @@ export function About() {
         {/* Narrative */}
         <div>
           <SectionHeading
-            index="01"
+            index="04"
             eyebrow="About"
             heading={aboutContent.heading}
           />
@@ -49,7 +50,18 @@ export function About() {
         {/* Facts panel */}
         <div className="lg:pt-2">
           <Reveal delay={0.1}>
-            <div className="sticky top-24 rounded-2xl border border-border bg-surface shadow-card">
+            <div className="sticky top-24 overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+              <div className="relative aspect-[4/5] border-b border-border">
+                <Image
+                  src="/portrait.webp"
+                  alt={`${siteConfig.name}, ${siteConfig.role}`}
+                  width={900}
+                  height={1100}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="h-full w-full object-cover"
+                />
+              </div>
               <dl className="divide-y divide-border text-sm">
                 <Fact label="Location" value={siteConfig.location} />
                 <Fact label="Experience" value="3+ years" />

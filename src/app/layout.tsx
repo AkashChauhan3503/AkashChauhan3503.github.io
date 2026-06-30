@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
 import { siteConfig } from "@/constants/site";
@@ -8,20 +8,19 @@ import { ThemeProvider, themeInitScript } from "@/components/theme/theme-provide
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
-// Body grotesque — clean, modern, not Inter.
-const geist = Geist({
+// Display — technical grotesk with character, for headings and the wordmark.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+});
+
+// Body — clean, highly legible grotesque for running text.
+const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
-});
-
-// Display serif — the signature voice of the site.
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
 });
 
 // Monospace — labels, indices, metadata.
@@ -122,7 +121,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${instrumentSerif.variable} ${mono.variable}`}
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

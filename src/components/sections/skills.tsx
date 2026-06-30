@@ -7,7 +7,7 @@ export function Skills() {
   return (
     <Section id="skills" divider>
       <SectionHeading
-        index="02"
+        index="05"
         eyebrow="Capabilities"
         heading={skillsContent.heading}
         lede={skillsContent.subheading}

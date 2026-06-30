@@ -40,8 +40,8 @@ const config: Config = {
         ring: hsl("--ring"),
       },
       fontFamily: {
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
         mono: [
           "var(--font-mono)",
           "ui-monospace",
@@ -50,12 +50,11 @@ const config: Config = {
         ],
       },
       fontSize: {
-        // Display sizes are tuned for the Instrument Serif headline voice —
-        // large and confident with tight tracking and snug leading.
-        "display": ["clamp(2.75rem, 7vw, 6rem)", { lineHeight: "0.98", letterSpacing: "-0.02em" }],
-        "h1": ["clamp(2.5rem, 5.5vw, 4.25rem)", { lineHeight: "1.0", letterSpacing: "-0.02em" }],
-        "h2": ["clamp(2rem, 3.6vw, 3rem)", { lineHeight: "1.04", letterSpacing: "-0.015em" }],
-        "h3": ["1.5rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
+        // Tuned for the Space Grotesk display voice — bold, tight tracking.
+        "display": ["clamp(2.5rem, 6.5vw, 5.5rem)", { lineHeight: "1.0", letterSpacing: "-0.03em" }],
+        "h1": ["clamp(2.25rem, 5vw, 4rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
+        "h2": ["clamp(1.875rem, 3.4vw, 2.75rem)", { lineHeight: "1.06", letterSpacing: "-0.025em" }],
+        "h3": ["1.5rem", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
       },
       maxWidth: {
         prose: "68ch",
@@ -74,10 +73,25 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        "aurora-1": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(8%, 6%) scale(1.15)" },
+        },
+        "aurora-2": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(-7%, 8%) scale(1.1)" },
+        },
+        "aurora-3": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1.05)" },
+          "50%": { transform: "translate(6%, -8%) scale(0.95)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.5s cubic-bezier(0.22,1,0.36,1) forwards",
         marquee: "marquee 32s linear infinite",
+        "aurora-1": "aurora-1 18s ease-in-out infinite",
+        "aurora-2": "aurora-2 22s ease-in-out infinite",
+        "aurora-3": "aurora-3 26s ease-in-out infinite",
       },
     },
   },

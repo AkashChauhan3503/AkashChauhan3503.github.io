@@ -7,7 +7,7 @@ export function Experience() {
   return (
     <Section id="experience" divider>
       <SectionHeading
-        index="03"
+        index="06"
         eyebrow="Experience"
         heading={experienceContent.heading}
         lede={experienceContent.subheading}

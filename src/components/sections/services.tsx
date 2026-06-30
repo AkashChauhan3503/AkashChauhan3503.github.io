@@ -9,7 +9,7 @@ export function Services() {
   return (
     <Section id="services" divider>
       <SectionHeading
-        index="05"
+        index="02"
         eyebrow="Services"
         heading={servicesContent.heading}
         lede={servicesContent.subheading}
@@ -21,8 +21,13 @@ export function Services() {
           const Icon = service.icon;
           return (
             <RevealItem key={service.title}>
-              <div className="group h-full bg-background p-6 transition-colors hover:bg-surface-2">
-                <Icon className="h-5 w-5 text-muted transition-colors group-hover:text-accent" />
+              <div className="group relative h-full overflow-hidden bg-background p-6 transition-colors hover:bg-surface-2">
+                {/* accent top bar reveals on hover */}
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+                />
+                <Icon className="h-5 w-5 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-accent" />
                 <h3 className="mt-4 text-sm font-semibold text-foreground">
                   {service.title}
                 </h3>

@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { ProjectVisual } from "./project-visual";
 import { ProjectModal } from "./project-modal";
 
@@ -18,23 +19,24 @@ export function Projects() {
   return (
     <Section id="work" divider>
       <SectionHeading
-        index="04"
+        index="01"
         eyebrow="Selected work"
         heading={projectsContent.heading}
         lede={projectsContent.subheading}
       />
 
-      {/* Featured project — larger, with visual */}
+      {/* Featured project — larger, with visual + 3D tilt + spotlight */}
       {featured && (
-        <Reveal>
+        <Reveal className="mt-12">
+          <TiltCard className="rounded-2xl">
           <button
             type="button"
             onClick={() => setActive(featured)}
             aria-label={`View ${featured.title} case study`}
-            className="group mt-12 grid w-full gap-6 rounded-2xl border border-border bg-surface p-4 text-left shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-lift sm:p-6 md:grid-cols-2 md:items-center md:gap-10"
+            className="group grid w-full gap-6 rounded-2xl border border-border bg-surface p-4 text-left shadow-card transition-all duration-300 hover:border-border-strong hover:shadow-lift sm:p-6 md:grid-cols-2 md:items-center md:gap-10"
           >
-            <ProjectVisual project={featured} />
-            <div className="md:pr-4">
+            <ProjectVisual project={featured} priority />
+            <div className="md:pr-4 [transform:translateZ(40px)]">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs text-accent">01</span>
                 <Badge tone="accent">Featured</Badge>
@@ -56,6 +58,7 @@ export function Projects() {
               </span>
             </div>
           </button>
+          </TiltCard>
         </Reveal>
       )}
 

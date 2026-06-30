@@ -27,6 +27,8 @@
     --accent: 14 78% 47%;
     --accent-foreground: 40 33% 98%;
     --accent-soft: 16 70% 93%;
+    /* Secondary accent for the aurora blend (teal). */
+    --accent-2: 190 70% 45%;
 
     --ring: 14 78% 47%;
 
@@ -52,6 +54,7 @@
     --accent: 16 88% 60%;
     --accent-foreground: 30 8% 6%;
     --accent-soft: 16 40% 16%;
+    --accent-2: 190 75% 55%;
 
     --ring: 16 88% 60%;
 
@@ -125,11 +128,11 @@
 }
 
 @layer components {
-  /* Serif display voice. */
+  /* Display voice — Space Grotesk, tight and confident. */
   .font-display {
-    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   /* Monospace label — section indices, metadata, kickers. */
