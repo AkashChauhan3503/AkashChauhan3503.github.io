@@ -26,8 +26,8 @@ export function ProjectVisual({
       <Image
         src={`/projects/${project.slug}.webp`}
         alt={`${project.title} — ${project.category}`}
-        width={1200}
-        height={750}
+        width={1000}
+        height={625}
         priority={priority}
         loading={priority ? undefined : "lazy"}
         sizes="(max-width: 768px) 100vw, 600px"
